@@ -1,0 +1,19 @@
+version : 2
+
+sources:
+    - name: Source
+      database: DEMO
+      schema: DEMO_SCHEMA
+      tables:
+        - name: weathertable
+        - name: SUPERMARKET
+
+models:
+  - name: source_weather
+    config: 
+        materialized: view
+        schema: source
+  - name: source_supermarket
+    config: 
+        materialized: view
+        schema: source

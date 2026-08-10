@@ -1,0 +1,12 @@
+version: 2
+
+models:
+
+    - name: bronze_date
+      config:
+        materialized: view
+        schema: bronze
+    - name: bronze_daily_weather
+      config:
+        materialized: view
+        schema: bronze
