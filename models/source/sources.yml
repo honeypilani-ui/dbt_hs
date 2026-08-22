@@ -1,19 +1,32 @@
-version : 2
+version: 2
 
 sources:
-    - name: Source
-      database: DEMO
-      schema: DEMO_SCHEMA
+    - name: source
+      description: Raw data from the source systems Snowflake
+      database: BTC
+      schema: BTC_SCHEMA
       tables:
-        - name: weathertable
-        - name: SUPERMARKET
+       - name: BTC
+         description: source data
+         columns:
+           - name: HASH_KEY
+             description: Hash key for the BTC table
+             tests:
+               - not_null
+               - unique
+         config:
+           freshness:
+             warn_after:
+               count: 1
+               period: hour
+             error_after:
+               count: 2
+               period: hour
+           loaded_at_field: BLOCK_TIMESTAMP
 
 models:
-  - name: source_weather
-    config: 
-        materialized: view
-        schema: source
-  - name: source_supermarket
-    config: 
-        materialized: view
-        schema: source
+  - name: src_btc
+    description: sourcedata
+    config:
+      materialized: view
+      schema: source

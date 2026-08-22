@@ -1,0 +1,8 @@
+version : 2
+
+models:
+    - name: silver_whale_alert
+      description: sourcedata
+      config:
+        materialized: table
+        schema: silver
